@@ -35,6 +35,16 @@ type ProblemServerService interface {
 	QueryProblemName(ctx context.Context, req *QueryProblemNameReq) (*QueryAllProblemRsp, error)
 	// QueryContestProblem QueryContestProblem 查询作业的题目数据
 	QueryContestProblem(ctx context.Context, req *QueryContestProblemReq) (*QueryContestProblemReqRsp, error)
+	// QueryProblemDataList QueryProblemDataList 查询题目样例列表
+	QueryProblemDataList(ctx context.Context, req *QueryProblemDataListReq) (*QueryProblemDataListRsp, error)
+	// QueryProblemData QueryProblemData 分段查询题目样例数据
+	QueryProblemData(ctx context.Context, req *QueryProblemDataReq) (*QueryProblemDataRsp, error)
+	// AddProblemData AddProblemData 添加题目样例数据
+	AddProblemData(ctx context.Context, req *AddProblemDataReq) (*CommonRsp, error)
+	// UpdateProblemData UpdateProblemData 更新题目样例数据
+	UpdateProblemData(ctx context.Context, req *UpdateProblemDataReq) (*CommonRsp, error)
+	// DeleteProblemData DeleteProblemData 删除题目样例数据
+	DeleteProblemData(ctx context.Context, req *DeleteProblemDataReq) (*CommonRsp, error)
 }
 
 func ProblemServerService_QueryProblem_Handler(svr interface{}, ctx context.Context, f server.FilterFunc) (interface{}, error) {
@@ -181,6 +191,96 @@ func ProblemServerService_QueryContestProblem_Handler(svr interface{}, ctx conte
 	return rsp, nil
 }
 
+func ProblemServerService_QueryProblemDataList_Handler(svr interface{}, ctx context.Context, f server.FilterFunc) (interface{}, error) {
+	req := &QueryProblemDataListReq{}
+	filters, err := f(req)
+	if err != nil {
+		return nil, err
+	}
+	handleFunc := func(ctx context.Context, reqbody interface{}) (interface{}, error) {
+		return svr.(ProblemServerService).QueryProblemDataList(ctx, reqbody.(*QueryProblemDataListReq))
+	}
+
+	var rsp interface{}
+	rsp, err = filters.Filter(ctx, req, handleFunc)
+	if err != nil {
+		return nil, err
+	}
+	return rsp, nil
+}
+
+func ProblemServerService_QueryProblemData_Handler(svr interface{}, ctx context.Context, f server.FilterFunc) (interface{}, error) {
+	req := &QueryProblemDataReq{}
+	filters, err := f(req)
+	if err != nil {
+		return nil, err
+	}
+	handleFunc := func(ctx context.Context, reqbody interface{}) (interface{}, error) {
+		return svr.(ProblemServerService).QueryProblemData(ctx, reqbody.(*QueryProblemDataReq))
+	}
+
+	var rsp interface{}
+	rsp, err = filters.Filter(ctx, req, handleFunc)
+	if err != nil {
+		return nil, err
+	}
+	return rsp, nil
+}
+
+func ProblemServerService_AddProblemData_Handler(svr interface{}, ctx context.Context, f server.FilterFunc) (interface{}, error) {
+	req := &AddProblemDataReq{}
+	filters, err := f(req)
+	if err != nil {
+		return nil, err
+	}
+	handleFunc := func(ctx context.Context, reqbody interface{}) (interface{}, error) {
+		return svr.(ProblemServerService).AddProblemData(ctx, reqbody.(*AddProblemDataReq))
+	}
+
+	var rsp interface{}
+	rsp, err = filters.Filter(ctx, req, handleFunc)
+	if err != nil {
+		return nil, err
+	}
+	return rsp, nil
+}
+
+func ProblemServerService_UpdateProblemData_Handler(svr interface{}, ctx context.Context, f server.FilterFunc) (interface{}, error) {
+	req := &UpdateProblemDataReq{}
+	filters, err := f(req)
+	if err != nil {
+		return nil, err
+	}
+	handleFunc := func(ctx context.Context, reqbody interface{}) (interface{}, error) {
+		return svr.(ProblemServerService).UpdateProblemData(ctx, reqbody.(*UpdateProblemDataReq))
+	}
+
+	var rsp interface{}
+	rsp, err = filters.Filter(ctx, req, handleFunc)
+	if err != nil {
+		return nil, err
+	}
+	return rsp, nil
+}
+
+func ProblemServerService_DeleteProblemData_Handler(svr interface{}, ctx context.Context, f server.FilterFunc) (interface{}, error) {
+	req := &DeleteProblemDataReq{}
+	filters, err := f(req)
+	if err != nil {
+		return nil, err
+	}
+	handleFunc := func(ctx context.Context, reqbody interface{}) (interface{}, error) {
+		return svr.(ProblemServerService).DeleteProblemData(ctx, reqbody.(*DeleteProblemDataReq))
+	}
+
+	var rsp interface{}
+	rsp, err = filters.Filter(ctx, req, handleFunc)
+	if err != nil {
+		return nil, err
+	}
+	return rsp, nil
+}
+
 // ProblemServerServer_ServiceDesc descriptor for server.RegisterService.
 var ProblemServerServer_ServiceDesc = server.ServiceDesc{
 	ServiceName: "oj.func.problem.ProblemServer",
@@ -217,6 +317,26 @@ var ProblemServerServer_ServiceDesc = server.ServiceDesc{
 		{
 			Name: "/oj.func.problem.ProblemServer/QueryContestProblem",
 			Func: ProblemServerService_QueryContestProblem_Handler,
+		},
+		{
+			Name: "/oj.func.problem.ProblemServer/QueryProblemDataList",
+			Func: ProblemServerService_QueryProblemDataList_Handler,
+		},
+		{
+			Name: "/oj.func.problem.ProblemServer/QueryProblemData",
+			Func: ProblemServerService_QueryProblemData_Handler,
+		},
+		{
+			Name: "/oj.func.problem.ProblemServer/AddProblemData",
+			Func: ProblemServerService_AddProblemData_Handler,
+		},
+		{
+			Name: "/oj.func.problem.ProblemServer/UpdateProblemData",
+			Func: ProblemServerService_UpdateProblemData_Handler,
+		},
+		{
+			Name: "/oj.func.problem.ProblemServer/DeleteProblemData",
+			Func: ProblemServerService_DeleteProblemData_Handler,
 		},
 	},
 }
@@ -272,6 +392,31 @@ func (s *UnimplementedProblemServer) QueryContestProblem(ctx context.Context, re
 	return nil, errors.New("rpc QueryContestProblem of service ProblemServer is not implemented")
 }
 
+// QueryProblemDataList QueryProblemDataList 查询题目样例列表
+func (s *UnimplementedProblemServer) QueryProblemDataList(ctx context.Context, req *QueryProblemDataListReq) (*QueryProblemDataListRsp, error) {
+	return nil, errors.New("rpc QueryProblemDataList of service ProblemServer is not implemented")
+}
+
+// QueryProblemData QueryProblemData 分段查询题目样例数据
+func (s *UnimplementedProblemServer) QueryProblemData(ctx context.Context, req *QueryProblemDataReq) (*QueryProblemDataRsp, error) {
+	return nil, errors.New("rpc QueryProblemData of service ProblemServer is not implemented")
+}
+
+// AddProblemData AddProblemData 添加题目样例数据
+func (s *UnimplementedProblemServer) AddProblemData(ctx context.Context, req *AddProblemDataReq) (*CommonRsp, error) {
+	return nil, errors.New("rpc AddProblemData of service ProblemServer is not implemented")
+}
+
+// UpdateProblemData UpdateProblemData 更新题目样例数据
+func (s *UnimplementedProblemServer) UpdateProblemData(ctx context.Context, req *UpdateProblemDataReq) (*CommonRsp, error) {
+	return nil, errors.New("rpc UpdateProblemData of service ProblemServer is not implemented")
+}
+
+// DeleteProblemData DeleteProblemData 删除题目样例数据
+func (s *UnimplementedProblemServer) DeleteProblemData(ctx context.Context, req *DeleteProblemDataReq) (*CommonRsp, error) {
+	return nil, errors.New("rpc DeleteProblemData of service ProblemServer is not implemented")
+}
+
 // END --------------------------------- Default Unimplemented Server Service --------------------------------- END
 
 // END ======================================= Server Service Definition ======================================= END
@@ -296,6 +441,16 @@ type ProblemServerClientProxy interface {
 	QueryProblemName(ctx context.Context, req *QueryProblemNameReq, opts ...client.Option) (rsp *QueryAllProblemRsp, err error)
 	// QueryContestProblem QueryContestProblem 查询作业的题目数据
 	QueryContestProblem(ctx context.Context, req *QueryContestProblemReq, opts ...client.Option) (rsp *QueryContestProblemReqRsp, err error)
+	// QueryProblemDataList QueryProblemDataList 查询题目样例列表
+	QueryProblemDataList(ctx context.Context, req *QueryProblemDataListReq, opts ...client.Option) (rsp *QueryProblemDataListRsp, err error)
+	// QueryProblemData QueryProblemData 分段查询题目样例数据
+	QueryProblemData(ctx context.Context, req *QueryProblemDataReq, opts ...client.Option) (rsp *QueryProblemDataRsp, err error)
+	// AddProblemData AddProblemData 添加题目样例数据
+	AddProblemData(ctx context.Context, req *AddProblemDataReq, opts ...client.Option) (rsp *CommonRsp, err error)
+	// UpdateProblemData UpdateProblemData 更新题目样例数据
+	UpdateProblemData(ctx context.Context, req *UpdateProblemDataReq, opts ...client.Option) (rsp *CommonRsp, err error)
+	// DeleteProblemData DeleteProblemData 删除题目样例数据
+	DeleteProblemData(ctx context.Context, req *DeleteProblemDataReq, opts ...client.Option) (rsp *CommonRsp, err error)
 }
 
 type ProblemServerClientProxyImpl struct {
@@ -461,6 +616,106 @@ func (c *ProblemServerClientProxyImpl) QueryContestProblem(ctx context.Context, 
 	callopts = append(callopts, c.opts...)
 	callopts = append(callopts, opts...)
 	rsp := &QueryContestProblemReqRsp{}
+	if err := c.client.Invoke(ctx, req, rsp, callopts...); err != nil {
+		return nil, err
+	}
+	return rsp, nil
+}
+
+func (c *ProblemServerClientProxyImpl) QueryProblemDataList(ctx context.Context, req *QueryProblemDataListReq, opts ...client.Option) (*QueryProblemDataListRsp, error) {
+	ctx, msg := codec.WithCloneMessage(ctx)
+	defer codec.PutBackMessage(msg)
+	msg.WithClientRPCName("/oj.func.problem.ProblemServer/QueryProblemDataList")
+	msg.WithCalleeServiceName(ProblemServerServer_ServiceDesc.ServiceName)
+	msg.WithCalleeApp("")
+	msg.WithCalleeServer("")
+	msg.WithCalleeService("ProblemServer")
+	msg.WithCalleeMethod("QueryProblemDataList")
+	msg.WithSerializationType(codec.SerializationTypePB)
+	callopts := make([]client.Option, 0, len(c.opts)+len(opts))
+	callopts = append(callopts, c.opts...)
+	callopts = append(callopts, opts...)
+	rsp := &QueryProblemDataListRsp{}
+	if err := c.client.Invoke(ctx, req, rsp, callopts...); err != nil {
+		return nil, err
+	}
+	return rsp, nil
+}
+
+func (c *ProblemServerClientProxyImpl) QueryProblemData(ctx context.Context, req *QueryProblemDataReq, opts ...client.Option) (*QueryProblemDataRsp, error) {
+	ctx, msg := codec.WithCloneMessage(ctx)
+	defer codec.PutBackMessage(msg)
+	msg.WithClientRPCName("/oj.func.problem.ProblemServer/QueryProblemData")
+	msg.WithCalleeServiceName(ProblemServerServer_ServiceDesc.ServiceName)
+	msg.WithCalleeApp("")
+	msg.WithCalleeServer("")
+	msg.WithCalleeService("ProblemServer")
+	msg.WithCalleeMethod("QueryProblemData")
+	msg.WithSerializationType(codec.SerializationTypePB)
+	callopts := make([]client.Option, 0, len(c.opts)+len(opts))
+	callopts = append(callopts, c.opts...)
+	callopts = append(callopts, opts...)
+	rsp := &QueryProblemDataRsp{}
+	if err := c.client.Invoke(ctx, req, rsp, callopts...); err != nil {
+		return nil, err
+	}
+	return rsp, nil
+}
+
+func (c *ProblemServerClientProxyImpl) AddProblemData(ctx context.Context, req *AddProblemDataReq, opts ...client.Option) (*CommonRsp, error) {
+	ctx, msg := codec.WithCloneMessage(ctx)
+	defer codec.PutBackMessage(msg)
+	msg.WithClientRPCName("/oj.func.problem.ProblemServer/AddProblemData")
+	msg.WithCalleeServiceName(ProblemServerServer_ServiceDesc.ServiceName)
+	msg.WithCalleeApp("")
+	msg.WithCalleeServer("")
+	msg.WithCalleeService("ProblemServer")
+	msg.WithCalleeMethod("AddProblemData")
+	msg.WithSerializationType(codec.SerializationTypePB)
+	callopts := make([]client.Option, 0, len(c.opts)+len(opts))
+	callopts = append(callopts, c.opts...)
+	callopts = append(callopts, opts...)
+	rsp := &CommonRsp{}
+	if err := c.client.Invoke(ctx, req, rsp, callopts...); err != nil {
+		return nil, err
+	}
+	return rsp, nil
+}
+
+func (c *ProblemServerClientProxyImpl) UpdateProblemData(ctx context.Context, req *UpdateProblemDataReq, opts ...client.Option) (*CommonRsp, error) {
+	ctx, msg := codec.WithCloneMessage(ctx)
+	defer codec.PutBackMessage(msg)
+	msg.WithClientRPCName("/oj.func.problem.ProblemServer/UpdateProblemData")
+	msg.WithCalleeServiceName(ProblemServerServer_ServiceDesc.ServiceName)
+	msg.WithCalleeApp("")
+	msg.WithCalleeServer("")
+	msg.WithCalleeService("ProblemServer")
+	msg.WithCalleeMethod("UpdateProblemData")
+	msg.WithSerializationType(codec.SerializationTypePB)
+	callopts := make([]client.Option, 0, len(c.opts)+len(opts))
+	callopts = append(callopts, c.opts...)
+	callopts = append(callopts, opts...)
+	rsp := &CommonRsp{}
+	if err := c.client.Invoke(ctx, req, rsp, callopts...); err != nil {
+		return nil, err
+	}
+	return rsp, nil
+}
+
+func (c *ProblemServerClientProxyImpl) DeleteProblemData(ctx context.Context, req *DeleteProblemDataReq, opts ...client.Option) (*CommonRsp, error) {
+	ctx, msg := codec.WithCloneMessage(ctx)
+	defer codec.PutBackMessage(msg)
+	msg.WithClientRPCName("/oj.func.problem.ProblemServer/DeleteProblemData")
+	msg.WithCalleeServiceName(ProblemServerServer_ServiceDesc.ServiceName)
+	msg.WithCalleeApp("")
+	msg.WithCalleeServer("")
+	msg.WithCalleeService("ProblemServer")
+	msg.WithCalleeMethod("DeleteProblemData")
+	msg.WithSerializationType(codec.SerializationTypePB)
+	callopts := make([]client.Option, 0, len(c.opts)+len(opts))
+	callopts = append(callopts, c.opts...)
+	callopts = append(callopts, opts...)
+	rsp := &CommonRsp{}
 	if err := c.client.Invoke(ctx, req, rsp, callopts...); err != nil {
 		return nil, err
 	}
