@@ -120,6 +120,36 @@ func (mr *MockSolutionServerServiceMockRecorder) QuerySolution(ctx, req any) *go
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "QuerySolution", reflect.TypeOf((*MockSolutionServerService)(nil).QuerySolution), ctx, req)
 }
 
+// QuerySolutionResult mocks base method.
+func (m *MockSolutionServerService) QuerySolutionResult(ctx context.Context, req *QuerySolutionResultReq) (*QuerySolutionResultRsp, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "QuerySolutionResult", ctx, req)
+	ret0, _ := ret[0].(*QuerySolutionResultRsp)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// QuerySolutionResult indicates an expected call of QuerySolutionResult.
+func (mr *MockSolutionServerServiceMockRecorder) QuerySolutionResult(ctx, req any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "QuerySolutionResult", reflect.TypeOf((*MockSolutionServerService)(nil).QuerySolutionResult), ctx, req)
+}
+
+// QuerySourceCode mocks base method.
+func (m *MockSolutionServerService) QuerySourceCode(ctx context.Context, req *QuerySourceCodeReq) (*QuerySourceCodeRsp, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "QuerySourceCode", ctx, req)
+	ret0, _ := ret[0].(*QuerySourceCodeRsp)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// QuerySourceCode indicates an expected call of QuerySourceCode.
+func (mr *MockSolutionServerServiceMockRecorder) QuerySourceCode(ctx, req any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "QuerySourceCode", reflect.TypeOf((*MockSolutionServerService)(nil).QuerySourceCode), ctx, req)
+}
+
 // QueryUserProblemSolution mocks base method.
 func (m *MockSolutionServerService) QueryUserProblemSolution(ctx context.Context, req *QueryUserProblemSolutionReq) (*QueryUserProblemSolutionRsp, error) {
 	m.ctrl.T.Helper()
@@ -133,6 +163,21 @@ func (m *MockSolutionServerService) QueryUserProblemSolution(ctx context.Context
 func (mr *MockSolutionServerServiceMockRecorder) QueryUserProblemSolution(ctx, req any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "QueryUserProblemSolution", reflect.TypeOf((*MockSolutionServerService)(nil).QueryUserProblemSolution), ctx, req)
+}
+
+// RejudgeSolution mocks base method.
+func (m *MockSolutionServerService) RejudgeSolution(ctx context.Context, req *RejudgeSolutionReq) (*CommonRsp, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "RejudgeSolution", ctx, req)
+	ret0, _ := ret[0].(*CommonRsp)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// RejudgeSolution indicates an expected call of RejudgeSolution.
+func (mr *MockSolutionServerServiceMockRecorder) RejudgeSolution(ctx, req any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "RejudgeSolution", reflect.TypeOf((*MockSolutionServerService)(nil).RejudgeSolution), ctx, req)
 }
 
 // MockSolutionServerClientProxy is a mock of SolutionServerClientProxy interface.
@@ -263,6 +308,46 @@ func (mr *MockSolutionServerClientProxyMockRecorder) QuerySolution(ctx, req any,
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "QuerySolution", reflect.TypeOf((*MockSolutionServerClientProxy)(nil).QuerySolution), varargs...)
 }
 
+// QuerySolutionResult mocks base method.
+func (m *MockSolutionServerClientProxy) QuerySolutionResult(ctx context.Context, req *QuerySolutionResultReq, opts ...client.Option) (*QuerySolutionResultRsp, error) {
+	m.ctrl.T.Helper()
+	varargs := []any{ctx, req}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "QuerySolutionResult", varargs...)
+	ret0, _ := ret[0].(*QuerySolutionResultRsp)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// QuerySolutionResult indicates an expected call of QuerySolutionResult.
+func (mr *MockSolutionServerClientProxyMockRecorder) QuerySolutionResult(ctx, req any, opts ...any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]any{ctx, req}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "QuerySolutionResult", reflect.TypeOf((*MockSolutionServerClientProxy)(nil).QuerySolutionResult), varargs...)
+}
+
+// QuerySourceCode mocks base method.
+func (m *MockSolutionServerClientProxy) QuerySourceCode(ctx context.Context, req *QuerySourceCodeReq, opts ...client.Option) (*QuerySourceCodeRsp, error) {
+	m.ctrl.T.Helper()
+	varargs := []any{ctx, req}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "QuerySourceCode", varargs...)
+	ret0, _ := ret[0].(*QuerySourceCodeRsp)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// QuerySourceCode indicates an expected call of QuerySourceCode.
+func (mr *MockSolutionServerClientProxyMockRecorder) QuerySourceCode(ctx, req any, opts ...any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]any{ctx, req}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "QuerySourceCode", reflect.TypeOf((*MockSolutionServerClientProxy)(nil).QuerySourceCode), varargs...)
+}
+
 // QueryUserProblemSolution mocks base method.
 func (m *MockSolutionServerClientProxy) QueryUserProblemSolution(ctx context.Context, req *QueryUserProblemSolutionReq, opts ...client.Option) (*QueryUserProblemSolutionRsp, error) {
 	m.ctrl.T.Helper()
@@ -281,4 +366,24 @@ func (mr *MockSolutionServerClientProxyMockRecorder) QueryUserProblemSolution(ct
 	mr.mock.ctrl.T.Helper()
 	varargs := append([]any{ctx, req}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "QueryUserProblemSolution", reflect.TypeOf((*MockSolutionServerClientProxy)(nil).QueryUserProblemSolution), varargs...)
+}
+
+// RejudgeSolution mocks base method.
+func (m *MockSolutionServerClientProxy) RejudgeSolution(ctx context.Context, req *RejudgeSolutionReq, opts ...client.Option) (*CommonRsp, error) {
+	m.ctrl.T.Helper()
+	varargs := []any{ctx, req}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "RejudgeSolution", varargs...)
+	ret0, _ := ret[0].(*CommonRsp)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// RejudgeSolution indicates an expected call of RejudgeSolution.
+func (mr *MockSolutionServerClientProxyMockRecorder) RejudgeSolution(ctx, req any, opts ...any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]any{ctx, req}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "RejudgeSolution", reflect.TypeOf((*MockSolutionServerClientProxy)(nil).RejudgeSolution), varargs...)
 }

@@ -16,6 +16,12 @@ service SolutionServer {
   rpc AddSolution(AddSolutionReq) returns (AddSolutionRsp) {}
   // QueryUserProblemSolution 查询用户题目的提交数据
   rpc QueryUserProblemSolution(QueryUserProblemSolutionReq) returns (QueryUserProblemSolutionRsp) {}
+  // QuerySolutionResult 查询提交结果
+  rpc QuerySolutionResult(QuerySolutionResultReq) returns (QuerySolutionResultRsp) {}
+  // QuerySourceCode 查询源代码
+  rpc QuerySourceCode(QuerySourceCodeReq) returns (QuerySourceCodeRsp) {}
+  // RejudgeSolution 重判
+  rpc RejudgeSolution(RejudgeSolutionReq) returns (CommonRsp) {}
 }
 
 message QueryUserProblemSolutionReq {
@@ -137,4 +143,34 @@ message Code {
   int32 codeType = 4;  // 代码类型
   string creatTime = 5;  // 创建时间
   string userName = 6;  // 用户名
+}
+
+message QuerySolutionResultReq {
+  int32 solutionID = 1;  // 提交编号
+  int32 userID = 2;  // 用户编号
+}
+
+message QuerySolutionResultRsp {
+  string message = 1;  // 返回信息
+  int32 code = 2;  // 返回码
+  int32 result = 3;  // 结果编号
+  string resultMessage = 4;  // 信息
+}
+
+message QuerySourceCodeReq {
+  int32 solutionID = 1;  // 提交编号
+  int32 userID = 2;  // 用户编号
+  int32 queryType = 3;  // 请求类型
+}
+
+message QuerySourceCodeRsp {
+  string message = 1;  // 返回信息
+  int32 code = 2;  // 返回码
+  Solution solution = 3;  // 提交信息
+}
+
+message RejudgeSolutionReq {
+  int32 userID = 1;  // 用户编号
+  int32 id = 2;  // 编号
+  int32 rejudgeType = 3;  // 类型
 }
