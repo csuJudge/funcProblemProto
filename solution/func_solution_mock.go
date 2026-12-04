@@ -75,6 +75,51 @@ func (mr *MockSolutionServerServiceMockRecorder) AddTestSolution(ctx, req any) *
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "AddTestSolution", reflect.TypeOf((*MockSolutionServerService)(nil).AddTestSolution), ctx, req)
 }
 
+// CountContestParticipants mocks base method.
+func (m *MockSolutionServerService) CountContestParticipants(ctx context.Context, req *CountContestParticipantsReq) (*CountContestParticipantsRsp, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "CountContestParticipants", ctx, req)
+	ret0, _ := ret[0].(*CountContestParticipantsRsp)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// CountContestParticipants indicates an expected call of CountContestParticipants.
+func (mr *MockSolutionServerServiceMockRecorder) CountContestParticipants(ctx, req any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CountContestParticipants", reflect.TypeOf((*MockSolutionServerService)(nil).CountContestParticipants), ctx, req)
+}
+
+// CountContestProblemSubmission mocks base method.
+func (m *MockSolutionServerService) CountContestProblemSubmission(ctx context.Context, req *CountContestProblemSubmissionReq) (*CountContestProblemSubmissionRsp, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "CountContestProblemSubmission", ctx, req)
+	ret0, _ := ret[0].(*CountContestProblemSubmissionRsp)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// CountContestProblemSubmission indicates an expected call of CountContestProblemSubmission.
+func (mr *MockSolutionServerServiceMockRecorder) CountContestProblemSubmission(ctx, req any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CountContestProblemSubmission", reflect.TypeOf((*MockSolutionServerService)(nil).CountContestProblemSubmission), ctx, req)
+}
+
+// QueryContestFinishCount mocks base method.
+func (m *MockSolutionServerService) QueryContestFinishCount(ctx context.Context, req *QueryContestFinishCountReq) (*QueryContestFinishCountRsp, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "QueryContestFinishCount", ctx, req)
+	ret0, _ := ret[0].(*QueryContestFinishCountRsp)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// QueryContestFinishCount indicates an expected call of QueryContestFinishCount.
+func (mr *MockSolutionServerServiceMockRecorder) QueryContestFinishCount(ctx, req any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "QueryContestFinishCount", reflect.TypeOf((*MockSolutionServerService)(nil).QueryContestFinishCount), ctx, req)
+}
+
 // QueryLatestCode mocks base method.
 func (m *MockSolutionServerService) QueryLatestCode(ctx context.Context, req *QueryLatestCodeReq) (*QueryLatestCodeRsp, error) {
 	m.ctrl.T.Helper()
@@ -148,6 +193,21 @@ func (m *MockSolutionServerService) QuerySourceCode(ctx context.Context, req *Qu
 func (mr *MockSolutionServerServiceMockRecorder) QuerySourceCode(ctx, req any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "QuerySourceCode", reflect.TypeOf((*MockSolutionServerService)(nil).QuerySourceCode), ctx, req)
+}
+
+// QueryUserContestSubmission mocks base method.
+func (m *MockSolutionServerService) QueryUserContestSubmission(ctx context.Context, req *QueryUserContestSubmissionReq) (*QueryUserContestSubmissionRsp, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "QueryUserContestSubmission", ctx, req)
+	ret0, _ := ret[0].(*QueryUserContestSubmissionRsp)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// QueryUserContestSubmission indicates an expected call of QueryUserContestSubmission.
+func (mr *MockSolutionServerServiceMockRecorder) QueryUserContestSubmission(ctx, req any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "QueryUserContestSubmission", reflect.TypeOf((*MockSolutionServerService)(nil).QueryUserContestSubmission), ctx, req)
 }
 
 // QueryUserProblemSolution mocks base method.
@@ -248,6 +308,66 @@ func (mr *MockSolutionServerClientProxyMockRecorder) AddTestSolution(ctx, req an
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "AddTestSolution", reflect.TypeOf((*MockSolutionServerClientProxy)(nil).AddTestSolution), varargs...)
 }
 
+// CountContestParticipants mocks base method.
+func (m *MockSolutionServerClientProxy) CountContestParticipants(ctx context.Context, req *CountContestParticipantsReq, opts ...client.Option) (*CountContestParticipantsRsp, error) {
+	m.ctrl.T.Helper()
+	varargs := []any{ctx, req}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "CountContestParticipants", varargs...)
+	ret0, _ := ret[0].(*CountContestParticipantsRsp)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// CountContestParticipants indicates an expected call of CountContestParticipants.
+func (mr *MockSolutionServerClientProxyMockRecorder) CountContestParticipants(ctx, req any, opts ...any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]any{ctx, req}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CountContestParticipants", reflect.TypeOf((*MockSolutionServerClientProxy)(nil).CountContestParticipants), varargs...)
+}
+
+// CountContestProblemSubmission mocks base method.
+func (m *MockSolutionServerClientProxy) CountContestProblemSubmission(ctx context.Context, req *CountContestProblemSubmissionReq, opts ...client.Option) (*CountContestProblemSubmissionRsp, error) {
+	m.ctrl.T.Helper()
+	varargs := []any{ctx, req}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "CountContestProblemSubmission", varargs...)
+	ret0, _ := ret[0].(*CountContestProblemSubmissionRsp)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// CountContestProblemSubmission indicates an expected call of CountContestProblemSubmission.
+func (mr *MockSolutionServerClientProxyMockRecorder) CountContestProblemSubmission(ctx, req any, opts ...any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]any{ctx, req}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CountContestProblemSubmission", reflect.TypeOf((*MockSolutionServerClientProxy)(nil).CountContestProblemSubmission), varargs...)
+}
+
+// QueryContestFinishCount mocks base method.
+func (m *MockSolutionServerClientProxy) QueryContestFinishCount(ctx context.Context, req *QueryContestFinishCountReq, opts ...client.Option) (*QueryContestFinishCountRsp, error) {
+	m.ctrl.T.Helper()
+	varargs := []any{ctx, req}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "QueryContestFinishCount", varargs...)
+	ret0, _ := ret[0].(*QueryContestFinishCountRsp)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// QueryContestFinishCount indicates an expected call of QueryContestFinishCount.
+func (mr *MockSolutionServerClientProxyMockRecorder) QueryContestFinishCount(ctx, req any, opts ...any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]any{ctx, req}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "QueryContestFinishCount", reflect.TypeOf((*MockSolutionServerClientProxy)(nil).QueryContestFinishCount), varargs...)
+}
+
 // QueryLatestCode mocks base method.
 func (m *MockSolutionServerClientProxy) QueryLatestCode(ctx context.Context, req *QueryLatestCodeReq, opts ...client.Option) (*QueryLatestCodeRsp, error) {
 	m.ctrl.T.Helper()
@@ -346,6 +466,26 @@ func (mr *MockSolutionServerClientProxyMockRecorder) QuerySourceCode(ctx, req an
 	mr.mock.ctrl.T.Helper()
 	varargs := append([]any{ctx, req}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "QuerySourceCode", reflect.TypeOf((*MockSolutionServerClientProxy)(nil).QuerySourceCode), varargs...)
+}
+
+// QueryUserContestSubmission mocks base method.
+func (m *MockSolutionServerClientProxy) QueryUserContestSubmission(ctx context.Context, req *QueryUserContestSubmissionReq, opts ...client.Option) (*QueryUserContestSubmissionRsp, error) {
+	m.ctrl.T.Helper()
+	varargs := []any{ctx, req}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "QueryUserContestSubmission", varargs...)
+	ret0, _ := ret[0].(*QueryUserContestSubmissionRsp)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// QueryUserContestSubmission indicates an expected call of QueryUserContestSubmission.
+func (mr *MockSolutionServerClientProxyMockRecorder) QueryUserContestSubmission(ctx, req any, opts ...any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]any{ctx, req}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "QueryUserContestSubmission", reflect.TypeOf((*MockSolutionServerClientProxy)(nil).QueryUserContestSubmission), varargs...)
 }
 
 // QueryUserProblemSolution mocks base method.

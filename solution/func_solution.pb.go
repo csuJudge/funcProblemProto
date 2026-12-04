@@ -1438,6 +1438,582 @@ func (x *RejudgeSolutionReq) GetRejudgeType() int32 {
 	return 0
 }
 
+type QueryUserContestSubmissionReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	UserID        int32                  `protobuf:"varint,1,opt,name=userID,proto3" json:"userID,omitempty"`        // 用户编号
+	ContestID     int32                  `protobuf:"varint,2,opt,name=contestID,proto3" json:"contestID,omitempty"`  // 作业编号
+	ProblemIDs    string                 `protobuf:"bytes,3,opt,name=problemIDs,proto3" json:"problemIDs,omitempty"` // 题目编号列表(英文逗号分隔)
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *QueryUserContestSubmissionReq) Reset() {
+	*x = QueryUserContestSubmissionReq{}
+	mi := &file_solution_func_solution_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *QueryUserContestSubmissionReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*QueryUserContestSubmissionReq) ProtoMessage() {}
+
+func (x *QueryUserContestSubmissionReq) ProtoReflect() protoreflect.Message {
+	mi := &file_solution_func_solution_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use QueryUserContestSubmissionReq.ProtoReflect.Descriptor instead.
+func (*QueryUserContestSubmissionReq) Descriptor() ([]byte, []int) {
+	return file_solution_func_solution_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *QueryUserContestSubmissionReq) GetUserID() int32 {
+	if x != nil {
+		return x.UserID
+	}
+	return 0
+}
+
+func (x *QueryUserContestSubmissionReq) GetContestID() int32 {
+	if x != nil {
+		return x.ContestID
+	}
+	return 0
+}
+
+func (x *QueryUserContestSubmissionReq) GetProblemIDs() string {
+	if x != nil {
+		return x.ProblemIDs
+	}
+	return ""
+}
+
+type UserProblemCondition struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ProblemID     int32                  `protobuf:"varint,1,opt,name=problemID,proto3" json:"problemID,omitempty"` // 题目编号
+	IsDone        int32                  `protobuf:"varint,2,opt,name=isDone,proto3" json:"isDone,omitempty"`       // 是否做出(有通过记录为 1)
+	PassRate      float32                `protobuf:"fixed32,3,opt,name=passRate,proto3" json:"passRate,omitempty"`  // 该用户该题的最高通过率
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UserProblemCondition) Reset() {
+	*x = UserProblemCondition{}
+	mi := &file_solution_func_solution_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UserProblemCondition) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UserProblemCondition) ProtoMessage() {}
+
+func (x *UserProblemCondition) ProtoReflect() protoreflect.Message {
+	mi := &file_solution_func_solution_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UserProblemCondition.ProtoReflect.Descriptor instead.
+func (*UserProblemCondition) Descriptor() ([]byte, []int) {
+	return file_solution_func_solution_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *UserProblemCondition) GetProblemID() int32 {
+	if x != nil {
+		return x.ProblemID
+	}
+	return 0
+}
+
+func (x *UserProblemCondition) GetIsDone() int32 {
+	if x != nil {
+		return x.IsDone
+	}
+	return 0
+}
+
+func (x *UserProblemCondition) GetPassRate() float32 {
+	if x != nil {
+		return x.PassRate
+	}
+	return 0
+}
+
+type QueryUserContestSubmissionRsp struct {
+	state         protoimpl.MessageState  `protogen:"open.v1"`
+	Message       string                  `protobuf:"bytes,1,opt,name=message,proto3" json:"message,omitempty"`     // 返回信息
+	Code          int32                   `protobuf:"varint,2,opt,name=code,proto3" json:"code,omitempty"`          // 返回码
+	Condition     []*UserProblemCondition `protobuf:"bytes,3,rep,name=condition,proto3" json:"condition,omitempty"` // 题目的完成状态
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *QueryUserContestSubmissionRsp) Reset() {
+	*x = QueryUserContestSubmissionRsp{}
+	mi := &file_solution_func_solution_proto_msgTypes[20]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *QueryUserContestSubmissionRsp) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*QueryUserContestSubmissionRsp) ProtoMessage() {}
+
+func (x *QueryUserContestSubmissionRsp) ProtoReflect() protoreflect.Message {
+	mi := &file_solution_func_solution_proto_msgTypes[20]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use QueryUserContestSubmissionRsp.ProtoReflect.Descriptor instead.
+func (*QueryUserContestSubmissionRsp) Descriptor() ([]byte, []int) {
+	return file_solution_func_solution_proto_rawDescGZIP(), []int{20}
+}
+
+func (x *QueryUserContestSubmissionRsp) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+func (x *QueryUserContestSubmissionRsp) GetCode() int32 {
+	if x != nil {
+		return x.Code
+	}
+	return 0
+}
+
+func (x *QueryUserContestSubmissionRsp) GetCondition() []*UserProblemCondition {
+	if x != nil {
+		return x.Condition
+	}
+	return nil
+}
+
+type CountContestProblemSubmissionReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ContestID     int32                  `protobuf:"varint,1,opt,name=contestID,proto3" json:"contestID,omitempty"`  // 作业编号
+	ProblemIDs    string                 `protobuf:"bytes,2,opt,name=problemIDs,proto3" json:"problemIDs,omitempty"` // 题目编号列表(英文逗号分隔)
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CountContestProblemSubmissionReq) Reset() {
+	*x = CountContestProblemSubmissionReq{}
+	mi := &file_solution_func_solution_proto_msgTypes[21]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CountContestProblemSubmissionReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CountContestProblemSubmissionReq) ProtoMessage() {}
+
+func (x *CountContestProblemSubmissionReq) ProtoReflect() protoreflect.Message {
+	mi := &file_solution_func_solution_proto_msgTypes[21]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CountContestProblemSubmissionReq.ProtoReflect.Descriptor instead.
+func (*CountContestProblemSubmissionReq) Descriptor() ([]byte, []int) {
+	return file_solution_func_solution_proto_rawDescGZIP(), []int{21}
+}
+
+func (x *CountContestProblemSubmissionReq) GetContestID() int32 {
+	if x != nil {
+		return x.ContestID
+	}
+	return 0
+}
+
+func (x *CountContestProblemSubmissionReq) GetProblemIDs() string {
+	if x != nil {
+		return x.ProblemIDs
+	}
+	return ""
+}
+
+type ProblemSubmissionStat struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ProblemID     int32                  `protobuf:"varint,1,opt,name=problemID,proto3" json:"problemID,omitempty"`   // 题目编号
+	Submission    int32                  `protobuf:"varint,2,opt,name=submission,proto3" json:"submission,omitempty"` // 提交数(只算已出结果的提交)
+	Solved        int32                  `protobuf:"varint,3,opt,name=solved,proto3" json:"solved,omitempty"`         // 通过人数(去重)
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ProblemSubmissionStat) Reset() {
+	*x = ProblemSubmissionStat{}
+	mi := &file_solution_func_solution_proto_msgTypes[22]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ProblemSubmissionStat) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ProblemSubmissionStat) ProtoMessage() {}
+
+func (x *ProblemSubmissionStat) ProtoReflect() protoreflect.Message {
+	mi := &file_solution_func_solution_proto_msgTypes[22]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ProblemSubmissionStat.ProtoReflect.Descriptor instead.
+func (*ProblemSubmissionStat) Descriptor() ([]byte, []int) {
+	return file_solution_func_solution_proto_rawDescGZIP(), []int{22}
+}
+
+func (x *ProblemSubmissionStat) GetProblemID() int32 {
+	if x != nil {
+		return x.ProblemID
+	}
+	return 0
+}
+
+func (x *ProblemSubmissionStat) GetSubmission() int32 {
+	if x != nil {
+		return x.Submission
+	}
+	return 0
+}
+
+func (x *ProblemSubmissionStat) GetSolved() int32 {
+	if x != nil {
+		return x.Solved
+	}
+	return 0
+}
+
+type CountContestProblemSubmissionRsp struct {
+	state         protoimpl.MessageState   `protogen:"open.v1"`
+	Message       string                   `protobuf:"bytes,1,opt,name=message,proto3" json:"message,omitempty"`       // 返回信息
+	Code          int32                    `protobuf:"varint,2,opt,name=code,proto3" json:"code,omitempty"`            // 返回码
+	Statistics    []*ProblemSubmissionStat `protobuf:"bytes,3,rep,name=statistics,proto3" json:"statistics,omitempty"` // 每道题的提交数与通过数
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CountContestProblemSubmissionRsp) Reset() {
+	*x = CountContestProblemSubmissionRsp{}
+	mi := &file_solution_func_solution_proto_msgTypes[23]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CountContestProblemSubmissionRsp) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CountContestProblemSubmissionRsp) ProtoMessage() {}
+
+func (x *CountContestProblemSubmissionRsp) ProtoReflect() protoreflect.Message {
+	mi := &file_solution_func_solution_proto_msgTypes[23]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CountContestProblemSubmissionRsp.ProtoReflect.Descriptor instead.
+func (*CountContestProblemSubmissionRsp) Descriptor() ([]byte, []int) {
+	return file_solution_func_solution_proto_rawDescGZIP(), []int{23}
+}
+
+func (x *CountContestProblemSubmissionRsp) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+func (x *CountContestProblemSubmissionRsp) GetCode() int32 {
+	if x != nil {
+		return x.Code
+	}
+	return 0
+}
+
+func (x *CountContestProblemSubmissionRsp) GetStatistics() []*ProblemSubmissionStat {
+	if x != nil {
+		return x.Statistics
+	}
+	return nil
+}
+
+type CountContestParticipantsReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ContestID     int32                  `protobuf:"varint,1,opt,name=contestID,proto3" json:"contestID,omitempty"` // 作业编号
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CountContestParticipantsReq) Reset() {
+	*x = CountContestParticipantsReq{}
+	mi := &file_solution_func_solution_proto_msgTypes[24]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CountContestParticipantsReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CountContestParticipantsReq) ProtoMessage() {}
+
+func (x *CountContestParticipantsReq) ProtoReflect() protoreflect.Message {
+	mi := &file_solution_func_solution_proto_msgTypes[24]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CountContestParticipantsReq.ProtoReflect.Descriptor instead.
+func (*CountContestParticipantsReq) Descriptor() ([]byte, []int) {
+	return file_solution_func_solution_proto_rawDescGZIP(), []int{24}
+}
+
+func (x *CountContestParticipantsReq) GetContestID() int32 {
+	if x != nil {
+		return x.ContestID
+	}
+	return 0
+}
+
+type CountContestParticipantsRsp struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Message       string                 `protobuf:"bytes,1,opt,name=message,proto3" json:"message,omitempty"`            // 返回信息
+	Code          int32                  `protobuf:"varint,2,opt,name=code,proto3" json:"code,omitempty"`                 // 返回码
+	Participants  int32                  `protobuf:"varint,3,opt,name=participants,proto3" json:"participants,omitempty"` // 参与人数
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CountContestParticipantsRsp) Reset() {
+	*x = CountContestParticipantsRsp{}
+	mi := &file_solution_func_solution_proto_msgTypes[25]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CountContestParticipantsRsp) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CountContestParticipantsRsp) ProtoMessage() {}
+
+func (x *CountContestParticipantsRsp) ProtoReflect() protoreflect.Message {
+	mi := &file_solution_func_solution_proto_msgTypes[25]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CountContestParticipantsRsp.ProtoReflect.Descriptor instead.
+func (*CountContestParticipantsRsp) Descriptor() ([]byte, []int) {
+	return file_solution_func_solution_proto_rawDescGZIP(), []int{25}
+}
+
+func (x *CountContestParticipantsRsp) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+func (x *CountContestParticipantsRsp) GetCode() int32 {
+	if x != nil {
+		return x.Code
+	}
+	return 0
+}
+
+func (x *CountContestParticipantsRsp) GetParticipants() int32 {
+	if x != nil {
+		return x.Participants
+	}
+	return 0
+}
+
+type QueryContestFinishCountReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ContestID     int32                  `protobuf:"varint,1,opt,name=contestID,proto3" json:"contestID,omitempty"`       // 作业编号
+	ProblemIDs    string                 `protobuf:"bytes,2,opt,name=problemIDs,proto3" json:"problemIDs,omitempty"`      // 题目编号列表(英文逗号分隔)
+	ProblemCount  int32                  `protobuf:"varint,3,opt,name=problemCount,proto3" json:"problemCount,omitempty"` // 题目数量
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *QueryContestFinishCountReq) Reset() {
+	*x = QueryContestFinishCountReq{}
+	mi := &file_solution_func_solution_proto_msgTypes[26]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *QueryContestFinishCountReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*QueryContestFinishCountReq) ProtoMessage() {}
+
+func (x *QueryContestFinishCountReq) ProtoReflect() protoreflect.Message {
+	mi := &file_solution_func_solution_proto_msgTypes[26]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use QueryContestFinishCountReq.ProtoReflect.Descriptor instead.
+func (*QueryContestFinishCountReq) Descriptor() ([]byte, []int) {
+	return file_solution_func_solution_proto_rawDescGZIP(), []int{26}
+}
+
+func (x *QueryContestFinishCountReq) GetContestID() int32 {
+	if x != nil {
+		return x.ContestID
+	}
+	return 0
+}
+
+func (x *QueryContestFinishCountReq) GetProblemIDs() string {
+	if x != nil {
+		return x.ProblemIDs
+	}
+	return ""
+}
+
+func (x *QueryContestFinishCountReq) GetProblemCount() int32 {
+	if x != nil {
+		return x.ProblemCount
+	}
+	return 0
+}
+
+type QueryContestFinishCountRsp struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Message       string                 `protobuf:"bytes,1,opt,name=message,proto3" json:"message,omitempty"`          // 返回信息
+	Code          int32                  `protobuf:"varint,2,opt,name=code,proto3" json:"code,omitempty"`               // 返回码
+	FinishCount   int32                  `protobuf:"varint,3,opt,name=finishCount,proto3" json:"finishCount,omitempty"` // 完成人数
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *QueryContestFinishCountRsp) Reset() {
+	*x = QueryContestFinishCountRsp{}
+	mi := &file_solution_func_solution_proto_msgTypes[27]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *QueryContestFinishCountRsp) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*QueryContestFinishCountRsp) ProtoMessage() {}
+
+func (x *QueryContestFinishCountRsp) ProtoReflect() protoreflect.Message {
+	mi := &file_solution_func_solution_proto_msgTypes[27]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use QueryContestFinishCountRsp.ProtoReflect.Descriptor instead.
+func (*QueryContestFinishCountRsp) Descriptor() ([]byte, []int) {
+	return file_solution_func_solution_proto_rawDescGZIP(), []int{27}
+}
+
+func (x *QueryContestFinishCountRsp) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+func (x *QueryContestFinishCountRsp) GetCode() int32 {
+	if x != nil {
+		return x.Code
+	}
+	return 0
+}
+
+func (x *QueryContestFinishCountRsp) GetFinishCount() int32 {
+	if x != nil {
+		return x.FinishCount
+	}
+	return 0
+}
+
 var File_solution_func_solution_proto protoreflect.FileDescriptor
 
 const file_solution_func_solution_proto_rawDesc = "" +
@@ -1581,7 +2157,54 @@ const file_solution_func_solution_proto_rawDesc = "" +
 	"\x12RejudgeSolutionReq\x12\x16\n" +
 	"\x06userID\x18\x01 \x01(\x05R\x06userID\x12\x0e\n" +
 	"\x02id\x18\x02 \x01(\x05R\x02id\x12 \n" +
-	"\vrejudgeType\x18\x03 \x01(\x05R\vrejudgeType2\x80\a\n" +
+	"\vrejudgeType\x18\x03 \x01(\x05R\vrejudgeType\"u\n" +
+	"\x1dQueryUserContestSubmissionReq\x12\x16\n" +
+	"\x06userID\x18\x01 \x01(\x05R\x06userID\x12\x1c\n" +
+	"\tcontestID\x18\x02 \x01(\x05R\tcontestID\x12\x1e\n" +
+	"\n" +
+	"problemIDs\x18\x03 \x01(\tR\n" +
+	"problemIDs\"h\n" +
+	"\x14UserProblemCondition\x12\x1c\n" +
+	"\tproblemID\x18\x01 \x01(\x05R\tproblemID\x12\x16\n" +
+	"\x06isDone\x18\x02 \x01(\x05R\x06isDone\x12\x1a\n" +
+	"\bpassRate\x18\x03 \x01(\x02R\bpassRate\"\x93\x01\n" +
+	"\x1dQueryUserContestSubmissionRsp\x12\x18\n" +
+	"\amessage\x18\x01 \x01(\tR\amessage\x12\x12\n" +
+	"\x04code\x18\x02 \x01(\x05R\x04code\x12D\n" +
+	"\tcondition\x18\x03 \x03(\v2&.oj.func.solution.UserProblemConditionR\tcondition\"`\n" +
+	" CountContestProblemSubmissionReq\x12\x1c\n" +
+	"\tcontestID\x18\x01 \x01(\x05R\tcontestID\x12\x1e\n" +
+	"\n" +
+	"problemIDs\x18\x02 \x01(\tR\n" +
+	"problemIDs\"m\n" +
+	"\x15ProblemSubmissionStat\x12\x1c\n" +
+	"\tproblemID\x18\x01 \x01(\x05R\tproblemID\x12\x1e\n" +
+	"\n" +
+	"submission\x18\x02 \x01(\x05R\n" +
+	"submission\x12\x16\n" +
+	"\x06solved\x18\x03 \x01(\x05R\x06solved\"\x99\x01\n" +
+	" CountContestProblemSubmissionRsp\x12\x18\n" +
+	"\amessage\x18\x01 \x01(\tR\amessage\x12\x12\n" +
+	"\x04code\x18\x02 \x01(\x05R\x04code\x12G\n" +
+	"\n" +
+	"statistics\x18\x03 \x03(\v2'.oj.func.solution.ProblemSubmissionStatR\n" +
+	"statistics\";\n" +
+	"\x1bCountContestParticipantsReq\x12\x1c\n" +
+	"\tcontestID\x18\x01 \x01(\x05R\tcontestID\"o\n" +
+	"\x1bCountContestParticipantsRsp\x12\x18\n" +
+	"\amessage\x18\x01 \x01(\tR\amessage\x12\x12\n" +
+	"\x04code\x18\x02 \x01(\x05R\x04code\x12\"\n" +
+	"\fparticipants\x18\x03 \x01(\x05R\fparticipants\"~\n" +
+	"\x1aQueryContestFinishCountReq\x12\x1c\n" +
+	"\tcontestID\x18\x01 \x01(\x05R\tcontestID\x12\x1e\n" +
+	"\n" +
+	"problemIDs\x18\x02 \x01(\tR\n" +
+	"problemIDs\x12\"\n" +
+	"\fproblemCount\x18\x03 \x01(\x05R\fproblemCount\"l\n" +
+	"\x1aQueryContestFinishCountRsp\x12\x18\n" +
+	"\amessage\x18\x01 \x01(\tR\amessage\x12\x12\n" +
+	"\x04code\x18\x02 \x01(\x05R\x04code\x12 \n" +
+	"\vfinishCount\x18\x03 \x01(\x05R\vfinishCount2\x84\v\n" +
 	"\x0eSolutionServer\x12b\n" +
 	"\x10QueryRuntimeInfo\x12%.oj.func.solution.QueryRuntimeInfoReq\x1a%.oj.func.solution.QueryRuntimeInfoRsp\"\x00\x12_\n" +
 	"\x0fQueryLatestCode\x12$.oj.func.solution.QueryLatestCodeReq\x1a$.oj.func.solution.QueryLatestCodeRsp\"\x00\x12Y\n" +
@@ -1591,7 +2214,11 @@ const file_solution_func_solution_proto_rawDesc = "" +
 	"\x18QueryUserProblemSolution\x12-.oj.func.solution.QueryUserProblemSolutionReq\x1a-.oj.func.solution.QueryUserProblemSolutionRsp\"\x00\x12k\n" +
 	"\x13QuerySolutionResult\x12(.oj.func.solution.QuerySolutionResultReq\x1a(.oj.func.solution.QuerySolutionResultRsp\"\x00\x12_\n" +
 	"\x0fQuerySourceCode\x12$.oj.func.solution.QuerySourceCodeReq\x1a$.oj.func.solution.QuerySourceCodeRsp\"\x00\x12V\n" +
-	"\x0fRejudgeSolution\x12$.oj.func.solution.RejudgeSolutionReq\x1a\x1b.oj.func.solution.CommonRsp\"\x00B3Z1github.com/csuJudge/funcProblemProto/funcSolutionb\x06proto3"
+	"\x0fRejudgeSolution\x12$.oj.func.solution.RejudgeSolutionReq\x1a\x1b.oj.func.solution.CommonRsp\"\x00\x12\x80\x01\n" +
+	"\x1aQueryUserContestSubmission\x12/.oj.func.solution.QueryUserContestSubmissionReq\x1a/.oj.func.solution.QueryUserContestSubmissionRsp\"\x00\x12\x89\x01\n" +
+	"\x1dCountContestProblemSubmission\x122.oj.func.solution.CountContestProblemSubmissionReq\x1a2.oj.func.solution.CountContestProblemSubmissionRsp\"\x00\x12z\n" +
+	"\x18CountContestParticipants\x12-.oj.func.solution.CountContestParticipantsReq\x1a-.oj.func.solution.CountContestParticipantsRsp\"\x00\x12w\n" +
+	"\x17QueryContestFinishCount\x12,.oj.func.solution.QueryContestFinishCountReq\x1a,.oj.func.solution.QueryContestFinishCountRsp\"\x00B3Z1github.com/csuJudge/funcProblemProto/funcSolutionb\x06proto3"
 
 var (
 	file_solution_func_solution_proto_rawDescOnce sync.Once
@@ -1605,54 +2232,74 @@ func file_solution_func_solution_proto_rawDescGZIP() []byte {
 	return file_solution_func_solution_proto_rawDescData
 }
 
-var file_solution_func_solution_proto_msgTypes = make([]protoimpl.MessageInfo, 18)
+var file_solution_func_solution_proto_msgTypes = make([]protoimpl.MessageInfo, 28)
 var file_solution_func_solution_proto_goTypes = []any{
-	(*QueryUserProblemSolutionReq)(nil), // 0: oj.func.solution.QueryUserProblemSolutionReq
-	(*QueryUserProblemSolutionRsp)(nil), // 1: oj.func.solution.QueryUserProblemSolutionRsp
-	(*AddSolutionRsp)(nil),              // 2: oj.func.solution.AddSolutionRsp
-	(*Solution)(nil),                    // 3: oj.func.solution.Solution
-	(*AddSolutionReq)(nil),              // 4: oj.func.solution.AddSolutionReq
-	(*QuerySolutionReq)(nil),            // 5: oj.func.solution.QuerySolutionReq
-	(*QuerySolutionRsp)(nil),            // 6: oj.func.solution.QuerySolutionRsp
-	(*CommonRsp)(nil),                   // 7: oj.func.solution.CommonRsp
-	(*QueryRuntimeInfoReq)(nil),         // 8: oj.func.solution.QueryRuntimeInfoReq
-	(*QueryRuntimeInfoRsp)(nil),         // 9: oj.func.solution.QueryRuntimeInfoRsp
-	(*QueryLatestCodeReq)(nil),          // 10: oj.func.solution.QueryLatestCodeReq
-	(*QueryLatestCodeRsp)(nil),          // 11: oj.func.solution.QueryLatestCodeRsp
-	(*Code)(nil),                        // 12: oj.func.solution.Code
-	(*QuerySolutionResultReq)(nil),      // 13: oj.func.solution.QuerySolutionResultReq
-	(*QuerySolutionResultRsp)(nil),      // 14: oj.func.solution.QuerySolutionResultRsp
-	(*QuerySourceCodeReq)(nil),          // 15: oj.func.solution.QuerySourceCodeReq
-	(*QuerySourceCodeRsp)(nil),          // 16: oj.func.solution.QuerySourceCodeRsp
-	(*RejudgeSolutionReq)(nil),          // 17: oj.func.solution.RejudgeSolutionReq
+	(*QueryUserProblemSolutionReq)(nil),      // 0: oj.func.solution.QueryUserProblemSolutionReq
+	(*QueryUserProblemSolutionRsp)(nil),      // 1: oj.func.solution.QueryUserProblemSolutionRsp
+	(*AddSolutionRsp)(nil),                   // 2: oj.func.solution.AddSolutionRsp
+	(*Solution)(nil),                         // 3: oj.func.solution.Solution
+	(*AddSolutionReq)(nil),                   // 4: oj.func.solution.AddSolutionReq
+	(*QuerySolutionReq)(nil),                 // 5: oj.func.solution.QuerySolutionReq
+	(*QuerySolutionRsp)(nil),                 // 6: oj.func.solution.QuerySolutionRsp
+	(*CommonRsp)(nil),                        // 7: oj.func.solution.CommonRsp
+	(*QueryRuntimeInfoReq)(nil),              // 8: oj.func.solution.QueryRuntimeInfoReq
+	(*QueryRuntimeInfoRsp)(nil),              // 9: oj.func.solution.QueryRuntimeInfoRsp
+	(*QueryLatestCodeReq)(nil),               // 10: oj.func.solution.QueryLatestCodeReq
+	(*QueryLatestCodeRsp)(nil),               // 11: oj.func.solution.QueryLatestCodeRsp
+	(*Code)(nil),                             // 12: oj.func.solution.Code
+	(*QuerySolutionResultReq)(nil),           // 13: oj.func.solution.QuerySolutionResultReq
+	(*QuerySolutionResultRsp)(nil),           // 14: oj.func.solution.QuerySolutionResultRsp
+	(*QuerySourceCodeReq)(nil),               // 15: oj.func.solution.QuerySourceCodeReq
+	(*QuerySourceCodeRsp)(nil),               // 16: oj.func.solution.QuerySourceCodeRsp
+	(*RejudgeSolutionReq)(nil),               // 17: oj.func.solution.RejudgeSolutionReq
+	(*QueryUserContestSubmissionReq)(nil),    // 18: oj.func.solution.QueryUserContestSubmissionReq
+	(*UserProblemCondition)(nil),             // 19: oj.func.solution.UserProblemCondition
+	(*QueryUserContestSubmissionRsp)(nil),    // 20: oj.func.solution.QueryUserContestSubmissionRsp
+	(*CountContestProblemSubmissionReq)(nil), // 21: oj.func.solution.CountContestProblemSubmissionReq
+	(*ProblemSubmissionStat)(nil),            // 22: oj.func.solution.ProblemSubmissionStat
+	(*CountContestProblemSubmissionRsp)(nil), // 23: oj.func.solution.CountContestProblemSubmissionRsp
+	(*CountContestParticipantsReq)(nil),      // 24: oj.func.solution.CountContestParticipantsReq
+	(*CountContestParticipantsRsp)(nil),      // 25: oj.func.solution.CountContestParticipantsRsp
+	(*QueryContestFinishCountReq)(nil),       // 26: oj.func.solution.QueryContestFinishCountReq
+	(*QueryContestFinishCountRsp)(nil),       // 27: oj.func.solution.QueryContestFinishCountRsp
 }
 var file_solution_func_solution_proto_depIdxs = []int32{
 	3,  // 0: oj.func.solution.QuerySolutionRsp.solution:type_name -> oj.func.solution.Solution
 	12, // 1: oj.func.solution.QueryLatestCodeRsp.lastCode:type_name -> oj.func.solution.Code
 	3,  // 2: oj.func.solution.QuerySourceCodeRsp.solution:type_name -> oj.func.solution.Solution
-	8,  // 3: oj.func.solution.SolutionServer.QueryRuntimeInfo:input_type -> oj.func.solution.QueryRuntimeInfoReq
-	10, // 4: oj.func.solution.SolutionServer.QueryLatestCode:input_type -> oj.func.solution.QueryLatestCodeReq
-	5,  // 5: oj.func.solution.SolutionServer.QuerySolution:input_type -> oj.func.solution.QuerySolutionReq
-	4,  // 6: oj.func.solution.SolutionServer.AddTestSolution:input_type -> oj.func.solution.AddSolutionReq
-	4,  // 7: oj.func.solution.SolutionServer.AddSolution:input_type -> oj.func.solution.AddSolutionReq
-	0,  // 8: oj.func.solution.SolutionServer.QueryUserProblemSolution:input_type -> oj.func.solution.QueryUserProblemSolutionReq
-	13, // 9: oj.func.solution.SolutionServer.QuerySolutionResult:input_type -> oj.func.solution.QuerySolutionResultReq
-	15, // 10: oj.func.solution.SolutionServer.QuerySourceCode:input_type -> oj.func.solution.QuerySourceCodeReq
-	17, // 11: oj.func.solution.SolutionServer.RejudgeSolution:input_type -> oj.func.solution.RejudgeSolutionReq
-	9,  // 12: oj.func.solution.SolutionServer.QueryRuntimeInfo:output_type -> oj.func.solution.QueryRuntimeInfoRsp
-	11, // 13: oj.func.solution.SolutionServer.QueryLatestCode:output_type -> oj.func.solution.QueryLatestCodeRsp
-	6,  // 14: oj.func.solution.SolutionServer.QuerySolution:output_type -> oj.func.solution.QuerySolutionRsp
-	2,  // 15: oj.func.solution.SolutionServer.AddTestSolution:output_type -> oj.func.solution.AddSolutionRsp
-	2,  // 16: oj.func.solution.SolutionServer.AddSolution:output_type -> oj.func.solution.AddSolutionRsp
-	1,  // 17: oj.func.solution.SolutionServer.QueryUserProblemSolution:output_type -> oj.func.solution.QueryUserProblemSolutionRsp
-	14, // 18: oj.func.solution.SolutionServer.QuerySolutionResult:output_type -> oj.func.solution.QuerySolutionResultRsp
-	16, // 19: oj.func.solution.SolutionServer.QuerySourceCode:output_type -> oj.func.solution.QuerySourceCodeRsp
-	7,  // 20: oj.func.solution.SolutionServer.RejudgeSolution:output_type -> oj.func.solution.CommonRsp
-	12, // [12:21] is the sub-list for method output_type
-	3,  // [3:12] is the sub-list for method input_type
-	3,  // [3:3] is the sub-list for extension type_name
-	3,  // [3:3] is the sub-list for extension extendee
-	0,  // [0:3] is the sub-list for field type_name
+	19, // 3: oj.func.solution.QueryUserContestSubmissionRsp.condition:type_name -> oj.func.solution.UserProblemCondition
+	22, // 4: oj.func.solution.CountContestProblemSubmissionRsp.statistics:type_name -> oj.func.solution.ProblemSubmissionStat
+	8,  // 5: oj.func.solution.SolutionServer.QueryRuntimeInfo:input_type -> oj.func.solution.QueryRuntimeInfoReq
+	10, // 6: oj.func.solution.SolutionServer.QueryLatestCode:input_type -> oj.func.solution.QueryLatestCodeReq
+	5,  // 7: oj.func.solution.SolutionServer.QuerySolution:input_type -> oj.func.solution.QuerySolutionReq
+	4,  // 8: oj.func.solution.SolutionServer.AddTestSolution:input_type -> oj.func.solution.AddSolutionReq
+	4,  // 9: oj.func.solution.SolutionServer.AddSolution:input_type -> oj.func.solution.AddSolutionReq
+	0,  // 10: oj.func.solution.SolutionServer.QueryUserProblemSolution:input_type -> oj.func.solution.QueryUserProblemSolutionReq
+	13, // 11: oj.func.solution.SolutionServer.QuerySolutionResult:input_type -> oj.func.solution.QuerySolutionResultReq
+	15, // 12: oj.func.solution.SolutionServer.QuerySourceCode:input_type -> oj.func.solution.QuerySourceCodeReq
+	17, // 13: oj.func.solution.SolutionServer.RejudgeSolution:input_type -> oj.func.solution.RejudgeSolutionReq
+	18, // 14: oj.func.solution.SolutionServer.QueryUserContestSubmission:input_type -> oj.func.solution.QueryUserContestSubmissionReq
+	21, // 15: oj.func.solution.SolutionServer.CountContestProblemSubmission:input_type -> oj.func.solution.CountContestProblemSubmissionReq
+	24, // 16: oj.func.solution.SolutionServer.CountContestParticipants:input_type -> oj.func.solution.CountContestParticipantsReq
+	26, // 17: oj.func.solution.SolutionServer.QueryContestFinishCount:input_type -> oj.func.solution.QueryContestFinishCountReq
+	9,  // 18: oj.func.solution.SolutionServer.QueryRuntimeInfo:output_type -> oj.func.solution.QueryRuntimeInfoRsp
+	11, // 19: oj.func.solution.SolutionServer.QueryLatestCode:output_type -> oj.func.solution.QueryLatestCodeRsp
+	6,  // 20: oj.func.solution.SolutionServer.QuerySolution:output_type -> oj.func.solution.QuerySolutionRsp
+	2,  // 21: oj.func.solution.SolutionServer.AddTestSolution:output_type -> oj.func.solution.AddSolutionRsp
+	2,  // 22: oj.func.solution.SolutionServer.AddSolution:output_type -> oj.func.solution.AddSolutionRsp
+	1,  // 23: oj.func.solution.SolutionServer.QueryUserProblemSolution:output_type -> oj.func.solution.QueryUserProblemSolutionRsp
+	14, // 24: oj.func.solution.SolutionServer.QuerySolutionResult:output_type -> oj.func.solution.QuerySolutionResultRsp
+	16, // 25: oj.func.solution.SolutionServer.QuerySourceCode:output_type -> oj.func.solution.QuerySourceCodeRsp
+	7,  // 26: oj.func.solution.SolutionServer.RejudgeSolution:output_type -> oj.func.solution.CommonRsp
+	20, // 27: oj.func.solution.SolutionServer.QueryUserContestSubmission:output_type -> oj.func.solution.QueryUserContestSubmissionRsp
+	23, // 28: oj.func.solution.SolutionServer.CountContestProblemSubmission:output_type -> oj.func.solution.CountContestProblemSubmissionRsp
+	25, // 29: oj.func.solution.SolutionServer.CountContestParticipants:output_type -> oj.func.solution.CountContestParticipantsRsp
+	27, // 30: oj.func.solution.SolutionServer.QueryContestFinishCount:output_type -> oj.func.solution.QueryContestFinishCountRsp
+	18, // [18:31] is the sub-list for method output_type
+	5,  // [5:18] is the sub-list for method input_type
+	5,  // [5:5] is the sub-list for extension type_name
+	5,  // [5:5] is the sub-list for extension extendee
+	0,  // [0:5] is the sub-list for field type_name
 }
 
 func init() { file_solution_func_solution_proto_init() }
@@ -1666,7 +2313,7 @@ func file_solution_func_solution_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_solution_func_solution_proto_rawDesc), len(file_solution_func_solution_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   18,
+			NumMessages:   28,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

@@ -22,6 +22,14 @@ service SolutionServer {
   rpc QuerySourceCode(QuerySourceCodeReq) returns (QuerySourceCodeRsp) {}
   // RejudgeSolution 重判
   rpc RejudgeSolution(RejudgeSolutionReq) returns (CommonRsp) {}
+  // QueryUserContestSubmission 查询某个用户在某次作业里每道题的完成情况
+  rpc QueryUserContestSubmission(QueryUserContestSubmissionReq) returns (QueryUserContestSubmissionRsp) {}
+  // CountContestProblemSubmission 查询某次作业里每道题的提交数与通过数
+  rpc CountContestProblemSubmission(CountContestProblemSubmissionReq) returns (CountContestProblemSubmissionRsp) {}
+  // CountContestParticipants 查询作业参与人数
+  rpc CountContestParticipants(CountContestParticipantsReq) returns (CountContestParticipantsRsp) {}
+  // QueryContestFinishCount 查询作业完成人数(所有题目都通过的人数)
+  rpc QueryContestFinishCount(QueryContestFinishCountReq) returns (QueryContestFinishCountRsp) {}
 }
 
 message QueryUserProblemSolutionReq {
@@ -173,4 +181,60 @@ message RejudgeSolutionReq {
   int32 userID = 1;  // 用户编号
   int32 id = 2;  // 编号
   int32 rejudgeType = 3;  // 类型
+}
+message QueryUserContestSubmissionReq {
+  int32 userID = 1;       // 用户编号
+  int32 contestID = 2;    // 作业编号
+  string problemIDs = 3;  // 题目编号列表(英文逗号分隔)
+}
+
+message UserProblemCondition {
+  int32 problemID = 1;  // 题目编号
+  int32 isDone = 2;     // 是否做出(有通过记录为 1)
+  float passRate = 3;   // 该用户该题的最高通过率
+}
+
+message QueryUserContestSubmissionRsp {
+  string message = 1;                    // 返回信息
+  int32 code = 2;                        // 返回码
+  repeated UserProblemCondition condition = 3;  // 题目的完成状态
+}
+
+message CountContestProblemSubmissionReq {
+  int32 contestID = 1;    // 作业编号
+  string problemIDs = 2;  // 题目编号列表(英文逗号分隔)
+}
+
+message ProblemSubmissionStat {
+  int32 problemID = 1;   // 题目编号
+  int32 submission = 2;  // 提交数(只算已出结果的提交)
+  int32 solved = 3;      // 通过人数(去重)
+}
+
+message CountContestProblemSubmissionRsp {
+  string message = 1;                          // 返回信息
+  int32 code = 2;                              // 返回码
+  repeated ProblemSubmissionStat statistics = 3;  // 每道题的提交数与通过数
+}
+
+message CountContestParticipantsReq {
+  int32 contestID = 1;  // 作业编号
+}
+
+message CountContestParticipantsRsp {
+  string message = 1;     // 返回信息
+  int32 code = 2;         // 返回码
+  int32 participants = 3; // 参与人数
+}
+
+message QueryContestFinishCountReq {
+  int32 contestID = 1;    // 作业编号
+  string problemIDs = 2;  // 题目编号列表(英文逗号分隔)
+  int32 problemCount = 3; // 题目数量
+}
+
+message QueryContestFinishCountRsp {
+  string message = 1;    // 返回信息
+  int32 code = 2;        // 返回码
+  int32 finishCount = 3; // 完成人数
 }

@@ -27,6 +27,7 @@ type QueryContestProblemReq struct {
 	ContestID     int32                  `protobuf:"varint,1,opt,name=contestID,proto3" json:"contestID,omitempty"`     // 作业编号
 	UserID        int32                  `protobuf:"varint,2,opt,name=userID,proto3" json:"userID,omitempty"`           // 用户编号
 	ContestType   int32                  `protobuf:"varint,3,opt,name=contestType,proto3" json:"contestType,omitempty"` // 作业类型
+	ProblemList   string                 `protobuf:"bytes,4,opt,name=problemList,proto3" json:"problemList,omitempty"`  // 作业的题目列表 JSON, 格式与主库 contest_problem.problem_list 一致: [{"problemID":1003,"score":100},...]
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -80,6 +81,13 @@ func (x *QueryContestProblemReq) GetContestType() int32 {
 		return x.ContestType
 	}
 	return 0
+}
+
+func (x *QueryContestProblemReq) GetProblemList() string {
+	if x != nil {
+		return x.ProblemList
+	}
+	return ""
 }
 
 type ContestProblem struct {
@@ -2094,11 +2102,12 @@ var File_func_problem_proto protoreflect.FileDescriptor
 
 const file_func_problem_proto_rawDesc = "" +
 	"\n" +
-	"\x12func_problem.proto\x12\x0foj.func.problem\"p\n" +
+	"\x12func_problem.proto\x12\x0foj.func.problem\"\x92\x01\n" +
 	"\x16QueryContestProblemReq\x12\x1c\n" +
 	"\tcontestID\x18\x01 \x01(\x05R\tcontestID\x12\x16\n" +
 	"\x06userID\x18\x02 \x01(\x05R\x06userID\x12 \n" +
-	"\vcontestType\x18\x03 \x01(\x05R\vcontestType\"\xc8\x01\n" +
+	"\vcontestType\x18\x03 \x01(\x05R\vcontestType\x12 \n" +
+	"\vproblemList\x18\x04 \x01(\tR\vproblemList\"\xc8\x01\n" +
 	"\x0eContestProblem\x12\x1c\n" +
 	"\tproblemID\x18\x01 \x01(\x05R\tproblemID\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x16\n" +

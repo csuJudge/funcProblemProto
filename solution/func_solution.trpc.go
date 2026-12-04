@@ -37,6 +37,14 @@ type SolutionServerService interface {
 	QuerySourceCode(ctx context.Context, req *QuerySourceCodeReq) (*QuerySourceCodeRsp, error)
 	// RejudgeSolution RejudgeSolution 重判
 	RejudgeSolution(ctx context.Context, req *RejudgeSolutionReq) (*CommonRsp, error)
+	// QueryUserContestSubmission QueryUserContestSubmission 查询某个用户在某次作业里每道题的完成情况
+	QueryUserContestSubmission(ctx context.Context, req *QueryUserContestSubmissionReq) (*QueryUserContestSubmissionRsp, error)
+	// CountContestProblemSubmission CountContestProblemSubmission 查询某次作业里每道题的提交数与通过数
+	CountContestProblemSubmission(ctx context.Context, req *CountContestProblemSubmissionReq) (*CountContestProblemSubmissionRsp, error)
+	// CountContestParticipants CountContestParticipants 查询作业参与人数
+	CountContestParticipants(ctx context.Context, req *CountContestParticipantsReq) (*CountContestParticipantsRsp, error)
+	// QueryContestFinishCount QueryContestFinishCount 查询作业完成人数(所有题目都通过的人数)
+	QueryContestFinishCount(ctx context.Context, req *QueryContestFinishCountReq) (*QueryContestFinishCountRsp, error)
 }
 
 func SolutionServerService_QueryRuntimeInfo_Handler(svr interface{}, ctx context.Context, f server.FilterFunc) (interface{}, error) {
@@ -201,6 +209,78 @@ func SolutionServerService_RejudgeSolution_Handler(svr interface{}, ctx context.
 	return rsp, nil
 }
 
+func SolutionServerService_QueryUserContestSubmission_Handler(svr interface{}, ctx context.Context, f server.FilterFunc) (interface{}, error) {
+	req := &QueryUserContestSubmissionReq{}
+	filters, err := f(req)
+	if err != nil {
+		return nil, err
+	}
+	handleFunc := func(ctx context.Context, reqbody interface{}) (interface{}, error) {
+		return svr.(SolutionServerService).QueryUserContestSubmission(ctx, reqbody.(*QueryUserContestSubmissionReq))
+	}
+
+	var rsp interface{}
+	rsp, err = filters.Filter(ctx, req, handleFunc)
+	if err != nil {
+		return nil, err
+	}
+	return rsp, nil
+}
+
+func SolutionServerService_CountContestProblemSubmission_Handler(svr interface{}, ctx context.Context, f server.FilterFunc) (interface{}, error) {
+	req := &CountContestProblemSubmissionReq{}
+	filters, err := f(req)
+	if err != nil {
+		return nil, err
+	}
+	handleFunc := func(ctx context.Context, reqbody interface{}) (interface{}, error) {
+		return svr.(SolutionServerService).CountContestProblemSubmission(ctx, reqbody.(*CountContestProblemSubmissionReq))
+	}
+
+	var rsp interface{}
+	rsp, err = filters.Filter(ctx, req, handleFunc)
+	if err != nil {
+		return nil, err
+	}
+	return rsp, nil
+}
+
+func SolutionServerService_CountContestParticipants_Handler(svr interface{}, ctx context.Context, f server.FilterFunc) (interface{}, error) {
+	req := &CountContestParticipantsReq{}
+	filters, err := f(req)
+	if err != nil {
+		return nil, err
+	}
+	handleFunc := func(ctx context.Context, reqbody interface{}) (interface{}, error) {
+		return svr.(SolutionServerService).CountContestParticipants(ctx, reqbody.(*CountContestParticipantsReq))
+	}
+
+	var rsp interface{}
+	rsp, err = filters.Filter(ctx, req, handleFunc)
+	if err != nil {
+		return nil, err
+	}
+	return rsp, nil
+}
+
+func SolutionServerService_QueryContestFinishCount_Handler(svr interface{}, ctx context.Context, f server.FilterFunc) (interface{}, error) {
+	req := &QueryContestFinishCountReq{}
+	filters, err := f(req)
+	if err != nil {
+		return nil, err
+	}
+	handleFunc := func(ctx context.Context, reqbody interface{}) (interface{}, error) {
+		return svr.(SolutionServerService).QueryContestFinishCount(ctx, reqbody.(*QueryContestFinishCountReq))
+	}
+
+	var rsp interface{}
+	rsp, err = filters.Filter(ctx, req, handleFunc)
+	if err != nil {
+		return nil, err
+	}
+	return rsp, nil
+}
+
 // SolutionServerServer_ServiceDesc descriptor for server.RegisterService.
 var SolutionServerServer_ServiceDesc = server.ServiceDesc{
 	ServiceName: "oj.func.solution.SolutionServer",
@@ -241,6 +321,22 @@ var SolutionServerServer_ServiceDesc = server.ServiceDesc{
 		{
 			Name: "/oj.func.solution.SolutionServer/RejudgeSolution",
 			Func: SolutionServerService_RejudgeSolution_Handler,
+		},
+		{
+			Name: "/oj.func.solution.SolutionServer/QueryUserContestSubmission",
+			Func: SolutionServerService_QueryUserContestSubmission_Handler,
+		},
+		{
+			Name: "/oj.func.solution.SolutionServer/CountContestProblemSubmission",
+			Func: SolutionServerService_CountContestProblemSubmission_Handler,
+		},
+		{
+			Name: "/oj.func.solution.SolutionServer/CountContestParticipants",
+			Func: SolutionServerService_CountContestParticipants_Handler,
+		},
+		{
+			Name: "/oj.func.solution.SolutionServer/QueryContestFinishCount",
+			Func: SolutionServerService_QueryContestFinishCount_Handler,
 		},
 	},
 }
@@ -301,6 +397,26 @@ func (s *UnimplementedSolutionServer) RejudgeSolution(ctx context.Context, req *
 	return nil, errors.New("rpc RejudgeSolution of service SolutionServer is not implemented")
 }
 
+// QueryUserContestSubmission QueryUserContestSubmission 查询某个用户在某次作业里每道题的完成情况
+func (s *UnimplementedSolutionServer) QueryUserContestSubmission(ctx context.Context, req *QueryUserContestSubmissionReq) (*QueryUserContestSubmissionRsp, error) {
+	return nil, errors.New("rpc QueryUserContestSubmission of service SolutionServer is not implemented")
+}
+
+// CountContestProblemSubmission CountContestProblemSubmission 查询某次作业里每道题的提交数与通过数
+func (s *UnimplementedSolutionServer) CountContestProblemSubmission(ctx context.Context, req *CountContestProblemSubmissionReq) (*CountContestProblemSubmissionRsp, error) {
+	return nil, errors.New("rpc CountContestProblemSubmission of service SolutionServer is not implemented")
+}
+
+// CountContestParticipants CountContestParticipants 查询作业参与人数
+func (s *UnimplementedSolutionServer) CountContestParticipants(ctx context.Context, req *CountContestParticipantsReq) (*CountContestParticipantsRsp, error) {
+	return nil, errors.New("rpc CountContestParticipants of service SolutionServer is not implemented")
+}
+
+// QueryContestFinishCount QueryContestFinishCount 查询作业完成人数(所有题目都通过的人数)
+func (s *UnimplementedSolutionServer) QueryContestFinishCount(ctx context.Context, req *QueryContestFinishCountReq) (*QueryContestFinishCountRsp, error) {
+	return nil, errors.New("rpc QueryContestFinishCount of service SolutionServer is not implemented")
+}
+
 // END --------------------------------- Default Unimplemented Server Service --------------------------------- END
 
 // END ======================================= Server Service Definition ======================================= END
@@ -327,6 +443,14 @@ type SolutionServerClientProxy interface {
 	QuerySourceCode(ctx context.Context, req *QuerySourceCodeReq, opts ...client.Option) (rsp *QuerySourceCodeRsp, err error)
 	// RejudgeSolution RejudgeSolution 重判
 	RejudgeSolution(ctx context.Context, req *RejudgeSolutionReq, opts ...client.Option) (rsp *CommonRsp, err error)
+	// QueryUserContestSubmission QueryUserContestSubmission 查询某个用户在某次作业里每道题的完成情况
+	QueryUserContestSubmission(ctx context.Context, req *QueryUserContestSubmissionReq, opts ...client.Option) (rsp *QueryUserContestSubmissionRsp, err error)
+	// CountContestProblemSubmission CountContestProblemSubmission 查询某次作业里每道题的提交数与通过数
+	CountContestProblemSubmission(ctx context.Context, req *CountContestProblemSubmissionReq, opts ...client.Option) (rsp *CountContestProblemSubmissionRsp, err error)
+	// CountContestParticipants CountContestParticipants 查询作业参与人数
+	CountContestParticipants(ctx context.Context, req *CountContestParticipantsReq, opts ...client.Option) (rsp *CountContestParticipantsRsp, err error)
+	// QueryContestFinishCount QueryContestFinishCount 查询作业完成人数(所有题目都通过的人数)
+	QueryContestFinishCount(ctx context.Context, req *QueryContestFinishCountReq, opts ...client.Option) (rsp *QueryContestFinishCountRsp, err error)
 }
 
 type SolutionServerClientProxyImpl struct {
@@ -512,6 +636,86 @@ func (c *SolutionServerClientProxyImpl) RejudgeSolution(ctx context.Context, req
 	callopts = append(callopts, c.opts...)
 	callopts = append(callopts, opts...)
 	rsp := &CommonRsp{}
+	if err := c.client.Invoke(ctx, req, rsp, callopts...); err != nil {
+		return nil, err
+	}
+	return rsp, nil
+}
+
+func (c *SolutionServerClientProxyImpl) QueryUserContestSubmission(ctx context.Context, req *QueryUserContestSubmissionReq, opts ...client.Option) (*QueryUserContestSubmissionRsp, error) {
+	ctx, msg := codec.WithCloneMessage(ctx)
+	defer codec.PutBackMessage(msg)
+	msg.WithClientRPCName("/oj.func.solution.SolutionServer/QueryUserContestSubmission")
+	msg.WithCalleeServiceName(SolutionServerServer_ServiceDesc.ServiceName)
+	msg.WithCalleeApp("")
+	msg.WithCalleeServer("")
+	msg.WithCalleeService("SolutionServer")
+	msg.WithCalleeMethod("QueryUserContestSubmission")
+	msg.WithSerializationType(codec.SerializationTypePB)
+	callopts := make([]client.Option, 0, len(c.opts)+len(opts))
+	callopts = append(callopts, c.opts...)
+	callopts = append(callopts, opts...)
+	rsp := &QueryUserContestSubmissionRsp{}
+	if err := c.client.Invoke(ctx, req, rsp, callopts...); err != nil {
+		return nil, err
+	}
+	return rsp, nil
+}
+
+func (c *SolutionServerClientProxyImpl) CountContestProblemSubmission(ctx context.Context, req *CountContestProblemSubmissionReq, opts ...client.Option) (*CountContestProblemSubmissionRsp, error) {
+	ctx, msg := codec.WithCloneMessage(ctx)
+	defer codec.PutBackMessage(msg)
+	msg.WithClientRPCName("/oj.func.solution.SolutionServer/CountContestProblemSubmission")
+	msg.WithCalleeServiceName(SolutionServerServer_ServiceDesc.ServiceName)
+	msg.WithCalleeApp("")
+	msg.WithCalleeServer("")
+	msg.WithCalleeService("SolutionServer")
+	msg.WithCalleeMethod("CountContestProblemSubmission")
+	msg.WithSerializationType(codec.SerializationTypePB)
+	callopts := make([]client.Option, 0, len(c.opts)+len(opts))
+	callopts = append(callopts, c.opts...)
+	callopts = append(callopts, opts...)
+	rsp := &CountContestProblemSubmissionRsp{}
+	if err := c.client.Invoke(ctx, req, rsp, callopts...); err != nil {
+		return nil, err
+	}
+	return rsp, nil
+}
+
+func (c *SolutionServerClientProxyImpl) CountContestParticipants(ctx context.Context, req *CountContestParticipantsReq, opts ...client.Option) (*CountContestParticipantsRsp, error) {
+	ctx, msg := codec.WithCloneMessage(ctx)
+	defer codec.PutBackMessage(msg)
+	msg.WithClientRPCName("/oj.func.solution.SolutionServer/CountContestParticipants")
+	msg.WithCalleeServiceName(SolutionServerServer_ServiceDesc.ServiceName)
+	msg.WithCalleeApp("")
+	msg.WithCalleeServer("")
+	msg.WithCalleeService("SolutionServer")
+	msg.WithCalleeMethod("CountContestParticipants")
+	msg.WithSerializationType(codec.SerializationTypePB)
+	callopts := make([]client.Option, 0, len(c.opts)+len(opts))
+	callopts = append(callopts, c.opts...)
+	callopts = append(callopts, opts...)
+	rsp := &CountContestParticipantsRsp{}
+	if err := c.client.Invoke(ctx, req, rsp, callopts...); err != nil {
+		return nil, err
+	}
+	return rsp, nil
+}
+
+func (c *SolutionServerClientProxyImpl) QueryContestFinishCount(ctx context.Context, req *QueryContestFinishCountReq, opts ...client.Option) (*QueryContestFinishCountRsp, error) {
+	ctx, msg := codec.WithCloneMessage(ctx)
+	defer codec.PutBackMessage(msg)
+	msg.WithClientRPCName("/oj.func.solution.SolutionServer/QueryContestFinishCount")
+	msg.WithCalleeServiceName(SolutionServerServer_ServiceDesc.ServiceName)
+	msg.WithCalleeApp("")
+	msg.WithCalleeServer("")
+	msg.WithCalleeService("SolutionServer")
+	msg.WithCalleeMethod("QueryContestFinishCount")
+	msg.WithSerializationType(codec.SerializationTypePB)
+	callopts := make([]client.Option, 0, len(c.opts)+len(opts))
+	callopts = append(callopts, c.opts...)
+	callopts = append(callopts, opts...)
+	rsp := &QueryContestFinishCountRsp{}
 	if err := c.client.Invoke(ctx, req, rsp, callopts...); err != nil {
 		return nil, err
 	}
